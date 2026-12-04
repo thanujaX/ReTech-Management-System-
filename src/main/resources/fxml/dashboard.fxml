@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1280.0" styleClass="app-root"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.retech.controller.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="navGroup" />
+    </fx:define>
+
+    <!--  SIDEBAR  -->
+    <left>
+        <VBox prefWidth="250.0" minWidth="250.0" maxWidth="250.0" spacing="4.0" styleClass="sidebar">
+            <children>
+                <Label styleClass="side-brand" text="ReTech" />
+                <Label styleClass="side-brand-sub" text="Repair &amp; Service Center" />
+                <Region maxWidth="48.0" prefHeight="3.0" styleClass="gold-line">
+                    <VBox.margin>
+                        <Insets bottom="18.0" top="10.0" />
+                    </VBox.margin>
+                </Region>
+
+                <!-- userData  -->
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation" selected="true"
+                              styleClass="nav-button" text="Dashboard" toggleGroup="$navGroup" userData="dashboard-home.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Customers" toggleGroup="$navGroup" userData="Customers.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Device Intake" toggleGroup="$navGroup" userData="repair-registration.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Repair Management" toggleGroup="$navGroup" userData="repair-management.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Spare Parts" toggleGroup="$navGroup" userData="spare-parts.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Parts Allocation" toggleGroup="$navGroup" userData="part-allocation.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Invoice &amp; Payment" toggleGroup="$navGroup" userData="invoice.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Repair History" toggleGroup="$navGroup" userData="repair-history.fxml" />
+                <ToggleButton alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleNavigation"
+                              styleClass="nav-button" text="Reports" toggleGroup="$navGroup" userData="reports.fxml" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="nav-logout" text="Logout" />
+            </children>
+        </VBox>
+    </left>
+
+    <!-- MAIN AREA -->
+    <center>
+        <VBox>
+            <children>
+                <HBox alignment="CENTER_LEFT" styleClass="top-bar">
+                    <children>
+                        <Label fx:id="pageTitle" styleClass="page-title" text="Dashboard" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="dateLabel" styleClass="date-label" />
+                    </children>
+                </HBox>
+
+                <StackPane fx:id="contentArea" styleClass="content-area" VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>
