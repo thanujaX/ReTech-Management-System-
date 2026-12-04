@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<VBox maxHeight="Infinity" maxWidth="Infinity" spacing="12.0" styleClass="home-page" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.retech.controller.RepairHistoryController">
+    <children>
+        <VBox maxWidth="Infinity" spacing="12.0" styleClass="panel" VBox.vgrow="ALWAYS">
+            <children>
+                <HBox alignment="CENTER_LEFT"><children><Label styleClass="panel-title" text="Repair History" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblCount" styleClass="date-label" /></children></HBox>
+                <TextField fx:id="txtSearch" promptText="Search repair ID, customer, device or status..." styleClass="input" />
+                <TableView fx:id="tblHistory" VBox.vgrow="ALWAYS"><columns>
+                    <TableColumn fx:id="colRepairId" prefWidth="90" text="Repair ID" /><TableColumn fx:id="colCustomer" prefWidth="150" text="Customer" />
+                    <TableColumn fx:id="colDevice" prefWidth="180" text="Device" /><TableColumn fx:id="colTechnician" prefWidth="130" text="Technician" />
+                    <TableColumn fx:id="colReceived" prefWidth="110" text="Received" /><TableColumn fx:id="colStatus" prefWidth="130" text="Status" />
+                    <TableColumn fx:id="colInvoice" prefWidth="180" text="Invoice" /><TableColumn fx:id="colTotal" prefWidth="130" text="Invoice Total" />
+                </columns><columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy></TableView>
+            </children>
+        </VBox>
+    </children>
+</VBox>
