@@ -27,31 +27,66 @@ public class LoginController {
     private Label errorLabel;
 
     @FXML
+    private StackPane leftPane;
+
+    @FXML
+    private ImageView leftBgImage;
+
+    @FXML
     private StackPane rightPane;
 
     @FXML
     private ImageView rightBgImage;
 
+    private static final String LEFT_BACKGROUND_IMAGE = "/images/login-left.jpg";
     private static final String RIGHT_BACKGROUND_IMAGE = "/images/login.bg.jpg";
+
     private static final String ADMIN_USERNAME = "admin";
     private static final String ADMIN_PASSWORD = "1234";
 
     @FXML
     public void initialize() {
-        errorLabel.visibleProperty().bind(errorLabel.textProperty().isNotEmpty());
-        errorLabel.managedProperty().bind(errorLabel.textProperty().isNotEmpty());
+        errorLabel.visibleProperty().bind(
+                errorLabel.textProperty().isNotEmpty()
+        );
+
+        errorLabel.managedProperty().bind(
+                errorLabel.textProperty().isNotEmpty()
+        );
+
+        leftBgImage.fitWidthProperty().bind(leftPane.widthProperty());
+        leftBgImage.fitHeightProperty().bind(leftPane.heightProperty());
 
         rightBgImage.fitWidthProperty().bind(rightPane.widthProperty());
         rightBgImage.fitHeightProperty().bind(rightPane.heightProperty());
 
+        loadLeftPaneBackground();
         loadRightPaneBackground();
+    }
+
+    private void loadLeftPaneBackground() {
+        try (InputStream input = getClass().getResourceAsStream(LEFT_BACKGROUND_IMAGE)) {
+            if (input == null) {
+                System.err.println("Left image not found: " + LEFT_BACKGROUND_IMAGE);
+                return;
+            }
+
+            leftBgImage.setImage(new Image(input));
+
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
     }
 
     private void loadRightPaneBackground() {
         try (InputStream input = getClass().getResourceAsStream(RIGHT_BACKGROUND_IMAGE)) {
-            if (input != null) {
-                rightBgImage.setImage(new Image(input));
+            if (input == null) {
+                System.err.println("Right image not found: " + RIGHT_BACKGROUND_IMAGE);
+                return;
             }
+
+            rightBgImage.setImage(new Image(input));
+
         } catch (Exception exception) {
             exception.printStackTrace();
         }
@@ -93,15 +128,19 @@ public class LoginController {
                 }
 
                 stage.show();
+
             } catch (Exception exception) {
                 exception.printStackTrace();
 
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Error");
                 alert.setHeaderText("Dashboard Error");
-                alert.setContentText("Unable to open Dashboard. Please check dashboard.fxml.");
+                alert.setContentText(
+                        "Unable to open Dashboard. Please check dashboard.fxml."
+                );
                 alert.showAndWait();
             }
+
         } else {
             errorLabel.setText("Invalid username or password.");
             passwordField.clear();

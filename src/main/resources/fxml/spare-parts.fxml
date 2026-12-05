@@ -89,14 +89,37 @@
                                 <ColumnConstraints percentWidth="50.0" />
                             </columnConstraints>
                             <children>
-                                <Button fx:id="btnAdd" maxWidth="Infinity" onAction="#handleAdd" styleClass="btn-primary"
-                                        text="Add" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                <Button fx:id="btnUpdate" maxWidth="Infinity" onAction="#handleUpdate" styleClass="btn-secondary"
-                                        text="Update" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                <Button fx:id="btnDelete" maxWidth="Infinity" onAction="#handleDelete" styleClass="btn-danger"
-                                        text="Delete" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                <Button fx:id="btnClear" maxWidth="Infinity" onAction="#handleClear" styleClass="btn-secondary"
-                                        text="Clear" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Button fx:id="btnAdd"
+                                        maxWidth="Infinity"
+                                        onAction="#handleAdd"
+                                        styleClass="btn-primary"
+                                        text="Add"
+                                        GridPane.columnIndex="0"
+                                        GridPane.rowIndex="0" />
+
+                                <Button fx:id="btnUpdate"
+                                        maxWidth="Infinity"
+                                        onAction="#handleUpdate"
+                                        styleClass="btn-secondary, btn-update"
+                                        text="Update"
+                                        GridPane.columnIndex="1"
+                                        GridPane.rowIndex="0" />
+
+                                <Button fx:id="btnDelete"
+                                        maxWidth="Infinity"
+                                        onAction="#handleDelete"
+                                        styleClass="btn-danger, btn-delete"
+                                        text="Delete"
+                                        GridPane.columnIndex="0"
+                                        GridPane.rowIndex="1" />
+
+                                <Button fx:id="btnClear"
+                                        maxWidth="Infinity"
+                                        onAction="#handleClear"
+                                        styleClass="btn-secondary, btn-clear"
+                                        text="Clear"
+                                        GridPane.columnIndex="1"
+                                        GridPane.rowIndex="1" />
                             </children>
                         </GridPane>
 

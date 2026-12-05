@@ -98,7 +98,7 @@
                             <children>
                                 <Button fx:id="btnAllocate" maxWidth="Infinity" onAction="#handleAllocate" styleClass="btn-primary"
                                         text="Confirm Allocation" HBox.hgrow="ALWAYS" />
-                                <Button fx:id="btnClear" onAction="#handleClear" prefWidth="100.0" styleClass="btn-secondary" text="Clear" />
+                                <Button fx:id="btnClear" onAction="#handleClear" prefWidth="100.0" styleClass="btn-secondary, btn-clear" text="Clear" />
                             </children>
                         </HBox>
 
@@ -114,7 +114,7 @@
                     <children>
                         <Label fx:id="lblAllocationTitle" styleClass="panel-title" text="Allocated Parts" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnRemove" onAction="#handleRemove" styleClass="btn-danger" prefWidth="170.0" text="Remove Selected" />
+                        <Button fx:id="btnRemove" onAction="#handleRemove" styleClass="btn-danger, btn-delete" prefWidth="170.0" text="Remove Selected" />
                     </children>
                 </HBox>
 

@@ -7,7 +7,7 @@
 
     -rt-black: #0f172a;
     -rt-black-soft: #172033;
-    -rt-bg: #64748b;
+    -rt-bg: #DBEAFE;
     -rt-sidebar: #111827;
     -rt-card: #ffffff;
     -rt-border: #dbe3ef;
@@ -834,4 +834,263 @@
 
 .check-box:selected .mark {
     -fx-background-color: white;
+}
+.login-left-pane {
+    -fx-background-color: #001b40;
+}
+
+.login-right-pane {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #edf5ff,
+        #dceafd
+    );
+}
+
+.login-right-pane .glass-card {
+    -fx-background-color: #f8fbff;
+    -fx-background-radius: 22;
+    -fx-border-color: #d4e3f7;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-padding: 34 38;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(26, 67, 117, 0.18),
+        26,
+        0.15,
+        0,
+        8
+    );
+}
+
+.login-root .form-title {
+    -fx-text-fill: #102e5a;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.login-root .form-subtitle {
+    -fx-text-fill: #526783;
+    -fx-font-size: 15px;
+}
+
+.login-root .field-label {
+    -fx-text-fill: #142b48;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.login-root .input {
+    -fx-background-color: #f2f7fd;
+    -fx-text-fill: #172b48;
+    -fx-prompt-text-fill: #71819a;
+    -fx-background-radius: 10;
+    -fx-border-color: #b8cbe3;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.2;
+    -fx-padding: 12 14;
+    -fx-highlight-fill: #2563eb;
+    -fx-highlight-text-fill: white;
+}
+
+.login-root .input:focused {
+    -fx-border-color: #1675e8;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(22, 117, 232, 0.20),
+        8,
+        0.2,
+        0,
+        0
+    );
+}
+
+.login-root .btn-primary {
+    -fx-background-color: linear-gradient(
+        to right,
+        #087ef0,
+        #0750b6
+    );
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 12 0;
+    -fx-cursor: hand;
+}
+
+.login-root .btn-primary:hover {
+    -fx-background-color: linear-gradient(
+        to right,
+        #056bda,
+        #063e95
+    );
+}
+
+.login-root .btn-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #405774;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-color: #b8cbe3;
+    -fx-border-radius: 10;
+    -fx-padding: 11 0;
+    -fx-cursor: hand;
+}
+
+.login-root .btn-secondary:hover {
+    -fx-background-color: #e8f1fc;
+    -fx-border-color: #75a8e6;
+}
+
+.login-root .error-label {
+    -fx-text-fill: #b91c1c;
+    -fx-background-color: #fee2e2;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12;
+}
+
+.login-profile-icon {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #098dff,
+        #064cab
+    );
+    -fx-background-radius: 18;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0, 75, 175, 0.20),
+        12,
+        0.1,
+        0,
+        4
+    );
+}
+
+.login-profile-shape {
+    -fx-fill: white;
+}
+
+.login-title-line {
+    -fx-background-color: #1687f5;
+    -fx-background-radius: 4;
+}
+.stat-card {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(15, 23, 42, 0.20),
+        14,
+        0.12,
+        0,
+        4
+    );
+}
+
+.stat-card .stat-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.stat-card .stat-value {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.stat-card .stat-sub {
+    -fx-text-fill: #f1f5f9;
+}
+
+.stat-card .stat-icon {
+    -fx-text-fill: #ffffff;
+}
+
+.card-customers {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #2563eb,
+        #1e40af
+    );
+}
+
+.card-repairs {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #7c3aed,
+        #5b21b6
+    );
+}
+
+.card-ready {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #0d9488,
+        #0f766e
+    );
+}
+
+.card-stock {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #c2410c,
+        #9a3412
+    );
+    -fx-border-color: transparent;
+}
+
+.card-revenue {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #0369a1,
+        #075985
+    );
+}
+
+.stat-card-warning .stat-icon,
+.stat-card-warning .stat-value,
+.stat-card-revenue .stat-value {
+    -fx-text-fill: #ffffff;
+}
+.btn-update {
+    -fx-background-color: #15803d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.btn-update:hover {
+    -fx-background-color: #166534;
+}
+
+.btn-delete {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.btn-delete:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.btn-clear {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.btn-clear:hover {
+    -fx-background-color: #b91c1c;
 }
