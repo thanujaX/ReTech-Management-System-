@@ -57,7 +57,7 @@
             </children>
         </VBox>
 
-        <!--  RIGHT: details + update  -->
+        <!--  RIGHT-->
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxWidth="440.0" minWidth="420.0" prefWidth="440.0"
                     styleClass="page-scroll">
             <content>
