@@ -1,5 +1,6 @@
 package com.retech.controller;
 
+import com.retech.service.UserAuthService;
 import com.retech.session.Session;
 import com.retech.util.SceneManager;
 import javafx.fxml.FXML;
@@ -14,6 +15,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.io.InputStream;
+import java.sql.SQLException;
 
 public class LoginController {
 
@@ -41,9 +43,6 @@ public class LoginController {
     private static final String LEFT_BACKGROUND_IMAGE = "/images/login-left.jpg";
     private static final String RIGHT_BACKGROUND_IMAGE = "/images/login.bg.jpg";
 
-    private static final String ADMIN_USERNAME = "admin";
-    private static final String ADMIN_PASSWORD = "1234";
-
     @FXML
     public void initialize() {
         errorLabel.visibleProperty().bind(
@@ -65,9 +64,14 @@ public class LoginController {
     }
 
     private void loadLeftPaneBackground() {
-        try (InputStream input = getClass().getResourceAsStream(LEFT_BACKGROUND_IMAGE)) {
+        try (
+                InputStream input =
+                        getClass().getResourceAsStream(LEFT_BACKGROUND_IMAGE)
+        ) {
             if (input == null) {
-                System.err.println("Left image not found: " + LEFT_BACKGROUND_IMAGE);
+                System.err.println(
+                        "Left image not found: " + LEFT_BACKGROUND_IMAGE
+                );
                 return;
             }
 
@@ -79,9 +83,14 @@ public class LoginController {
     }
 
     private void loadRightPaneBackground() {
-        try (InputStream input = getClass().getResourceAsStream(RIGHT_BACKGROUND_IMAGE)) {
+        try (
+                InputStream input =
+                        getClass().getResourceAsStream(RIGHT_BACKGROUND_IMAGE)
+        ) {
             if (input == null) {
-                System.err.println("Right image not found: " + RIGHT_BACKGROUND_IMAGE);
+                System.err.println(
+                        "Right image not found: " + RIGHT_BACKGROUND_IMAGE
+                );
                 return;
             }
 
@@ -102,49 +111,61 @@ public class LoginController {
             return;
         }
 
-        if (username.equals(ADMIN_USERNAME) && password.equals(ADMIN_PASSWORD)) {
-            errorLabel.setText("");
+        boolean authenticated;
 
-            try {
-                Scene currentScene = usernameField.getScene();
-                Stage stage = (Stage) currentScene.getWindow();
+        try {
+            UserAuthService authService = new UserAuthService();
+            authenticated = authService.authenticate(username, password);
 
-                SceneManager.setScene(
-                        stage,
-                        "/fxml/dashboard.fxml",
-                        "ReTech - Dashboard",
-                        Math.max(currentScene.getWidth(), 1200),
-                        Math.max(currentScene.getHeight(), 720)
-                );
+        } catch (SQLException exception) {
+            exception.printStackTrace();
+            errorLabel.setText("Unable to connect to the database.");
+            return;
+        }
 
-                Session.getInstance().start(username);
-
-                stage.setMinWidth(1100);
-                stage.setMinHeight(680);
-                stage.setResizable(true);
-
-                if (!stage.isMaximized()) {
-                    stage.centerOnScreen();
-                }
-
-                stage.show();
-
-            } catch (Exception exception) {
-                exception.printStackTrace();
-
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error");
-                alert.setHeaderText("Dashboard Error");
-                alert.setContentText(
-                        "Unable to open Dashboard. Please check dashboard.fxml."
-                );
-                alert.showAndWait();
-            }
-
-        } else {
+        if (!authenticated) {
             errorLabel.setText("Invalid username or password.");
             passwordField.clear();
             passwordField.requestFocus();
+            return;
+        }
+
+        errorLabel.setText("");
+
+        try {
+            Scene currentScene = usernameField.getScene();
+            Stage stage = (Stage) currentScene.getWindow();
+
+            SceneManager.setScene(
+                    stage,
+                    "/fxml/dashboard.fxml",
+                    "ReTech - Dashboard",
+                    Math.max(currentScene.getWidth(), 1200),
+                    Math.max(currentScene.getHeight(), 720)
+            );
+
+            Session.getInstance().start(username);
+
+            stage.setMinWidth(1100);
+            stage.setMinHeight(680);
+            stage.setResizable(true);
+
+            if (!stage.isMaximized()) {
+                stage.centerOnScreen();
+            }
+
+            stage.show();
+
+        } catch (Exception exception) {
+            exception.printStackTrace();
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Dashboard Error");
+            alert.setContentText(
+                    "Unable to open Dashboard. Please check dashboard.fxml."
+            );
+            alert.showAndWait();
         }
     }
 
