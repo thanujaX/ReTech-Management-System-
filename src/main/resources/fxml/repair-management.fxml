@@ -150,9 +150,9 @@
 
                                 <HBox spacing="10.0">
                                     <children>
-                                        <Button fx:id="btnSave" maxWidth="Infinity" onAction="#handleSave" styleClass="btn-primary"
+                                        <Button fx:id="btnSave" maxWidth="Infinity" onAction="#handleSave" styleClass="btn-primary, btn-update"
                                                 text="Save Changes" HBox.hgrow="ALWAYS" />
-                                        <Button maxWidth="Infinity" onAction="#handleClear" styleClass="btn-secondary"
+                                        <Button maxWidth="Infinity" onAction="#handleClear" styleClass="btn-secondary, btn-clear"
                                                 text="Clear" HBox.hgrow="ALWAYS" />
                                     </children>
                                 </HBox>

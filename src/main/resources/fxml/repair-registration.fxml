@@ -133,7 +133,7 @@
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                             <children>
                                 <Button onAction="#handleRegister" prefWidth="180.0" styleClass="btn-primary" text="Register Repair" />
-                                <Button onAction="#handleClear" prefWidth="120.0" styleClass="btn-secondary" text="Clear" />
+                                <Button onAction="#handleClear" prefWidth="120.0" styleClass="btn-secondary, btn-clear" text="Clear" />
                                 <Label styleClass="hint-label" text="* required. New repairs start with the status &quot;Received&quot;." />
                             </children>
                         </HBox>

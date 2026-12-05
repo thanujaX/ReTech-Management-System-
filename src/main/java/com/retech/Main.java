@@ -8,7 +8,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        SceneManager.setScene(stage, "/fxml/Login.fxml", "ReTech - Repair Management System", 1100, 650);
+        SceneManager.setScene(stage, "/fxml/Login.fxml", "ReTech - Repair Management System", 1200, 690);
         stage.show();
     }
 

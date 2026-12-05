@@ -5,111 +5,171 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<StackPane prefHeight="600"
-           prefWidth="1000"
+<StackPane prefHeight="650"
+           prefWidth="1300"
            styleClass="login-root"
            xmlns="http://javafx.com/javafx/17"
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.retech.controller.LoginController">
+
     <children>
         <HBox fillHeight="true">
             <children>
-                <StackPane prefWidth="500"
-                           minWidth="250"
+
+                <StackPane fx:id="leftPane"
+                           prefWidth="800"
+                           minWidth="350"
                            maxWidth="Infinity"
                            HBox.hgrow="ALWAYS"
                            styleClass="login-left-pane">
-                    <padding>
-                        <Insets top="30" right="30" bottom="30" left="30" />
-                    </padding>
+
                     <children>
-                        <ImageView fitWidth="400"
-                                   fitHeight="150"
-                                   preserveRatio="true"
-                                   smooth="true">
-                            <image>
-                                <Image url="@../images/retech-logo.png" />
-                            </image>
-                        </ImageView>
+                        <ImageView fx:id="leftBgImage"
+                                   managed="false"
+                                   mouseTransparent="true"
+                                   preserveRatio="false"
+                                   smooth="true" />
                     </children>
+
                 </StackPane>
 
                 <StackPane fx:id="rightPane"
-                           prefWidth="500"
-                           minWidth="360"
+                           prefWidth="600"
+                           minWidth="400"
                            maxWidth="Infinity"
                            HBox.hgrow="ALWAYS"
                            styleClass="login-right-pane">
+
                     <children>
+
                         <ImageView fx:id="rightBgImage"
+                                   visible="false"
+                                   managed="false"
                                    mouseTransparent="true"
                                    preserveRatio="false" />
 
                         <VBox alignment="CENTER_LEFT"
                               maxHeight="-Infinity"
-                              maxWidth="380"
-                              spacing="8"
+                              maxWidth="430"
+                              spacing="9"
                               styleClass="glass-card">
+
                             <StackPane.margin>
-                                <Insets top="30" right="30" bottom="30" left="30" />
+                                <Insets top="30"
+                                        right="30"
+                                        bottom="30"
+                                        left="30" />
                             </StackPane.margin>
+
                             <children>
-                                <Label styleClass="form-title"
-                                       text="Welcome back" />
 
-                                <Label styleClass="form-subtitle"
-                                       text="Sign in to continue" />
+                                <StackPane alignment="CENTER"
+                                           prefHeight="76"
+                                           prefWidth="76"
+                                           maxHeight="76"
+                                           maxWidth="76"
+                                           styleClass="login-profile-icon">
 
-                                <Label styleClass="field-label" text="Username">
                                     <VBox.margin>
-                                        <Insets top="18" />
+                                        <Insets bottom="8" />
                                     </VBox.margin>
-                                </Label>
+
+                                    <children>
+                                        <SVGPath content="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-3.33 0-7 1.67-7 5v1h14v-1c0-3.33-3.67-5-7-5z"
+                                                 scaleX="1.5"
+                                                 scaleY="1.5"
+                                                 styleClass="login-profile-shape" />
+                                    </children>
+
+                                </StackPane>
+
+                                <Label maxWidth="Infinity"
+                                       alignment="CENTER"
+                                       text="Welcome Back"
+                                       styleClass="form-title" />
+
+                                <Label maxWidth="Infinity"
+                                       alignment="CENTER"
+                                       text="Sign in to your account"
+                                       styleClass="form-subtitle" />
+
+                                <StackPane maxWidth="Infinity"
+                                           alignment="CENTER">
+
+                                    <VBox.margin>
+                                        <Insets top="4" bottom="8" />
+                                    </VBox.margin>
+
+                                    <children>
+                                        <Region prefWidth="64"
+                                                maxWidth="64"
+                                                minHeight="4"
+                                                prefHeight="4"
+                                                maxHeight="4"
+                                                styleClass="login-title-line" />
+                                    </children>
+
+                                </StackPane>
+
+                                <Label text="Username"
+                                       styleClass="field-label" />
 
                                 <TextField fx:id="usernameField"
                                            onAction="#handleLogin"
                                            promptText="Enter username"
+                                           maxWidth="Infinity"
                                            styleClass="input" />
 
-                                <Label styleClass="field-label" text="Password">
+                                <Label text="Password"
+                                       styleClass="field-label">
+
                                     <VBox.margin>
                                         <Insets top="8" />
                                     </VBox.margin>
+
                                 </Label>
 
                                 <PasswordField fx:id="passwordField"
                                                onAction="#handleLogin"
                                                promptText="Enter password"
+                                               maxWidth="Infinity"
                                                styleClass="input" />
 
                                 <Label fx:id="errorLabel"
-                                       styleClass="error-label"
-                                       wrapText="true" />
+                                       maxWidth="Infinity"
+                                       wrapText="true"
+                                       styleClass="error-label" />
 
-                                <Button defaultButton="true"
+                                <Button text="LOGIN"
+                                        defaultButton="true"
                                         maxWidth="Infinity"
                                         onAction="#handleLogin"
-                                        styleClass="btn-primary"
-                                        text="LOGIN">
+                                        styleClass="btn-primary">
+
                                     <VBox.margin>
                                         <Insets top="12" />
                                     </VBox.margin>
+
                                 </Button>
 
-                                <Button maxWidth="Infinity"
+                                <Button text="CLEAR"
+                                        maxWidth="Infinity"
                                         onAction="#handleClear"
-                                        styleClass="btn-secondary"
-                                        text="Clear" />
+                                        styleClass="btn-secondary" />
+
                             </children>
                         </VBox>
+
                     </children>
                 </StackPane>
+
             </children>
         </HBox>
     </children>
